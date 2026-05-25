@@ -1,0 +1,375 @@
+.container {
+  width: 80%;
+  margin: 160px auto 50px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  padding: 20px;
+}
+
+.breadcrumb-container {
+  padding: 20px;  
+  display: flex;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
+
+.breadcrumbs {
+  list-style: none;
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.breadcrumbs li {
+  padding: 10px 25px;
+  font-weight: 500;
+  position: relative;
+}
+
+.breadcrumbs li.active {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  border-radius: 10px;
+}
+
+.success-status {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.check-icon {
+  width: 70px;
+  height: 70px;
+  font-size: 32px;
+  background: #27ae60;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+.success-status h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Actions */
+.ticket-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.print-btn, .download-btn {
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.print-btn {
+  background: #fff;
+  color: #3f51b5;
+  border: 1px solid #3f51b5;
+}
+
+.print-btn:hover {
+  background: #3f51b5;
+  color: #fff;
+}
+
+.download-btn {
+  background: #3f51b5;
+  color: #fff;
+}
+
+.download-btn:hover {
+  background: #2c3e50;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.ticket-meta {
+  margin-bottom: 30px;
+  color: #7f8c8d;
+}
+
+.ticket-meta span {
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.travel-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.travel-details strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+.contact-section {
+  margin-bottom: 30px;
+}
+
+.contact-details {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.contact-box {
+  flex: 1;
+  padding: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.passengers-header,
+.passenger-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+
+.passengers-header {
+  background: #e3eafc;
+  font-weight: bold;
+  border-bottom: 2px solid #ddd;
+}
+
+.passenger-row {
+  border-bottom: 1px solid #eee;
+}
+
+.payment-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 2px solid #eee;
+  padding-top: 20px;
+}
+
+.total-sum strong {
+  font-size: 22px;
+  color: #27ae60;
+}
+
+.finalText {
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.text2 {
+  color: red;
+}
+
+.delete-btn {
+  color: white;
+  background-color: #3f51b5;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  display: block;
+  margin: 30px;
+  margin-left: 50px;
+}
+
+.delete-btn:hover {
+  background-color: red;
+}
+
+@media (max-width: 992px) {
+  .container {
+    width: 90%;
+    margin-top: 130px;
+  }
+
+  .travel-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .passengers-header,
+  .passenger-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .delete-btn {
+    margin-left: 0;
+    display: block;
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .travel-details {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .breadcrumbs {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .passengers-header,
+  .passenger-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-details {
+    flex-direction: column;
+  }
+
+  .contact-box {
+    text-align: center;
+  }
+
+  .container {
+    margin-top: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+    margin-top: 60px;
+  }
+
+  .breadcrumbs li {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+
+  .success-status h1 {
+    font-size: 18px;
+  }
+
+  .check-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .passengers-header,
+  .passenger-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ticket-actions {
+    gap: 10px;
+  }
+
+  .print-btn,
+  .download-btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden; /* ყველა ელემენტი დამალულია */
+  }
+  
+  .ticket-print-area,
+  .ticket-print-area * {
+    visibility: visible; /* მხოლოდ ticket-print-area-ს ელემენტები ჩანს */
+  }
+
+  .ticket-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+  }
+
+  /* დამალულია ზედმეტი ელემენტები */
+  .check-icon,
+  .ticket-actions,
+  .delete-btn,
+  nav,
+  .no-print,
+  .finalText { /* ქვედა ტექსტი */
+    display: none !important;
+  }
+
+  /* ცხრილის და ძირითადი info-ს სტილი */
+  .ticket-print-area .header,
+  .ticket-print-area .ticket-meta,
+  .ticket-print-area .travel-details,
+  .ticket-print-area .contact-section,
+  .ticket-print-area .passengers-wrapper,
+  .ticket-print-area .payment-info {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    background: #fff;
+  }
+
+  .passengers-header,
+  .passenger-row {
+    border-bottom: 1px solid #ccc;
+  }
+
+  .passengers-header {
+    background: #f0f4ff;
+    font-weight: bold;
+  }
+
+  .passenger-row {
+    background: #fff;
+  }
+
+  /* ტექსტის ზომები print-ისთვის */
+  .ticket-print-area h1,
+  .ticket-print-area h2,
+  .ticket-print-area h3,
+  .ticket-print-area p {
+    font-size: 12pt;
+    color: #000;
+  }
+
+  /* ცხრილის შიდა spacing */
+  .passengers-header div,
+  .passenger-row div {
+    padding: 5px;
+    font-size: 11pt;
+  }
+}

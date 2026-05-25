@@ -1,0 +1,240 @@
+section {
+    margin-top: 60px;
+    background: linear-gradient(to right, #abd0eb, #ffffff);
+}
+
+.register-card {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    border: 1px solid #ececec;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+    color: #111827;
+    font-weight: 700;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.field label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #fafafa;
+    outline: none;
+    font-size: 15px;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #4169E1;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(65, 105, 225, 0.12);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.register-button {
+    margin-top: 10px;
+}
+
+.register-button button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #4169E1;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.register-button button:hover {
+    background: #3157c9;
+    transform: translateY(-1px);
+}
+
+.footer-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.footer-link a {
+    color: #4169E1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-link a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    border: 1px solid #e74c3c !important;
+    background: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+.field-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.08);
+    border: 1px solid rgba(231, 76, 60, 0.25);
+    padding: 6px 10px;
+    border-radius: 8px;
+    animation: fadeInError 0.2s ease-in-out;
+}
+
+@keyframes fadeInError {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-error {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #ffe5e5;
+    color: #e74c3c;
+    font-size: 14px;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .container {
+        max-width: 650px;
+        padding: 40px 30px;
+    }
+
+    h3 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+        margin-top: 30px;
+    }
+
+    .register-card {
+        padding: 30px 15px;
+    }
+
+    .container {
+        padding: 35px 25px;
+        border-radius: 16px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    h3 {
+        font-size: 28px;
+        margin-bottom: 28px;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    .field input,
+    .field select {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .register-button button {
+        padding: 13px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 28px 18px;
+        border-radius: 14px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    .field label {
+        font-size: 13px;
+    }
+
+    .field input,
+    .field select {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .register-button button {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .footer-link {
+        font-size: 13px;
+    }
+}

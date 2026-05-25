@@ -1,0 +1,137 @@
+.main {
+    width: 100%;
+    min-height: 20vh;
+    margin-top: 80px;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+h5 {
+    font-weight: 900;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.results-section {
+    width: 80%;
+    margin: 50px auto;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.train-card {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #f7f8ff;
+    border-radius: 8px;
+}
+
+.train-card:hover {
+    background: #e0e6ff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.train-card button {
+    padding: 10px 20px;
+    background: #3f5efb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.train-card button:hover {
+    background-color: #5375da;
+    transition-duration: 0.2s;
+}
+
+.error {
+    background: #ffe5e5;
+    color: red;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 1024px) {
+    .results-section {
+        width: 90%;
+    }
+
+    .main {
+        padding: 90px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header,
+    .train-card {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        text-align: center;
+    }
+
+    .results-section {
+        width: 95%;
+    }
+
+    .main {
+        padding: 150px 15px 50px;
+    }
+
+    .train-card {
+        padding: 15px;
+    }
+
+    .train-card button {
+        grid-column: span 2;
+        width: 100%;
+    }
+
+    .main {
+        margin-top: 130px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header,
+    .train-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .train-card button {
+        grid-column: span 1;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    h5 {
+        font-size: 14px;
+    }
+
+    .main {
+        padding: 90px 10px 40px;
+    }
+}

@@ -1,0 +1,86 @@
+<section>
+  @if (isWagonOpen) {
+  <div class="wagon-popup">
+    <div class="overlay" (click)="close.emit()"></div>
+
+    <div class="popup-content">
+      <span class="close" (click)="close.emit()">&times;</span>
+
+      <div class="train-img">
+        <div class="wagon" (click)="wagonSelect.emit(2)">
+          <img src="assets/firstWagon.png" />
+          <div class="label"></div>
+        </div>
+
+        <div class="wagon" (click)="wagonSelect.emit(1)">
+          <img src="assets/midWagon.png" />
+          <div class="label"></div>
+        </div>
+
+        <div class="wagon" (click)="wagonSelect.emit(3)">
+          <img src="assets/lastWagon.png" />
+          <div class="label">ბიზნეს კლასი</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px;">
+        <b>გთხოვთ, აირჩიეთ ვაგონი</b>
+      </p>
+    </div>
+  </div>
+  }
+
+  @if (isSeatOpen) {
+  <div class="seat-popup">
+    <div class="overlay" (click)="close.emit()"></div>
+
+    @if (selectedVagon) {
+    <div class="seat-container">
+      <span class="close" (click)="back.emit()">&times;</span>
+
+      <h5>ვაგონის ნომერი: {{ selectedVagon.name }}</h5>
+
+      <div class="coach">
+        <!-- LEFT -->
+        <div class="side">
+          <div class="toilet">
+            <b>Toilet</b>
+          </div>
+
+          <div class="seats">
+            @for (seat of getLeftSeats(); track seat.id || seat.number) {
+            <button (click)="seatSelect.emit(seat)" [ngClass]="{
+                      'selected': isSelectedSeat(seat),
+                      'occupied': seat.isOccupied || isSeatTaken(seat)
+                    }">
+              {{ seat.number }}
+            </button>
+            }
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="side">
+          <div class="toilet"></div>
+
+          <div class="seats">
+            @for (seat of getRightSeats(); track seat.id || seat.number) {
+            <button (click)="seatSelect.emit(seat)" [ngClass]="{
+                      'selected': isSelectedSeat(seat),
+                      'occupied': seat.isOccupied || isSeatTaken(seat)
+                    }">
+              {{ seat.number }}
+            </button>
+            }
+          </div>
+
+          <div class="toilet bottom">
+            <b>Toilet</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</section>

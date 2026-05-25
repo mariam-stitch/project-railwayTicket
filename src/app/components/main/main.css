@@ -1,0 +1,367 @@
+.main {
+    width: 100%;
+    min-height: 45vh;
+    margin-top: 60px;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.main h3 {
+    font-weight: 800;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.main p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+}
+
+.booking-section {
+    display: flex;
+    justify-content: center;
+    margin-top: -50px;
+    padding: 0 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    border: 1px solid #eef2ff;
+}
+
+.card p {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #111827;
+    font-size: 16px;
+}
+
+form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+select,
+input {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+select:focus,
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    background: white;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.chat-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+    transition: 0.3s;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.08);
+}
+
+.chat-box {
+    width: 320px;
+    height: 470px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.chat-body {
+    flex: 1;
+    padding: 16px;
+    background: #f9fafb;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.message.ai {
+    align-self: flex-start;
+    background: #dbeafe;
+    color: #1e3a8a;
+    border-left: 4px solid #3b82f6;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    border-bottom-right-radius: 4px;
+    text-align: right;
+}
+
+.chat-footer {
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 10px;
+    background: white;
+}
+
+.chat-footer input {
+    flex: 1;
+    height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+}
+
+.chat-footer input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.send-btn {
+    padding: 0 16px;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 10px;
+}
+
+.typing span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #999;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+    .main {
+        margin-top: 30px;
+    }
+
+    .card {
+        width: 95%;
+    }
+
+    .info {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    form {
+        flex-wrap: wrap;
+    }
+
+    select,
+    input {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        margin-top: 190px;
+    }
+
+    .main h3 {
+        font-size: 26px;
+    }
+
+    .main p {
+        font-size: 14px;
+    }
+
+    .card {
+        width: 95%;
+        margin-top: -30px;
+        padding: 20px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    select,
+    input,
+    button {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .info {
+        padding: 30px 15px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main h3 {
+        font-size: 22px;
+    }
+
+    .main p {
+        font-size: 13px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .info {
+        padding: 20px 10px;
+    }
+
+    .chat-box {
+        width: 92vw;
+        height: 420px;
+    }
+
+    .chat-toggle {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,95 @@
+<section class="main">
+    <h3>შეიძინეთ მატარებლის ბილეთები ონლაინ</h3>
+    <p>გისურვებთ ბედნიერ მგზავრობას</p>
+</section>
+
+<section class="booking-section">
+    <div class="card">
+        <p>დაჯავშნეთ მატარებლის ბილეთი</p>
+
+        <form (ngSubmit)="search()">
+            <select [(ngModel)]="from" name="from">
+                <option value="" disabled>საიდან</option>
+                @for (city of uniqueFromCities; track $index) {
+                <option [value]="city">{{ city }}</option>
+                }
+            </select>
+
+            <select [(ngModel)]="to" name="to">
+                <option value="" disabled>სად</option>
+                @for (city of uniqueToCities; track $index) {
+                @if (city !== from) {
+                <option [value]="city">{{ city }}</option>
+                }
+                }
+            </select>
+
+            <input type="date" [(ngModel)]="date" name="date" [min]="today" />
+
+            <input type="number" class="passengers" [(ngModel)]="passengers" name="passengers" min="1" />
+
+            <button type="submit">მატარებლის მოძებნა</button>
+        </form>
+    </div>
+</section>
+
+<section class="info">
+    <img src="assets/train.png" alt="train" width="30%">
+
+    <div style="width: 45%;">
+        <h2>მატარებლის ბილეთები</h2>
+        <p style="color: gray;">რკინიგზის ბილეთების შესაძენად თქვენ დაგჭირდებათ თითოეული
+            მგზავრის პირადი ნომერი. გთხოვთ მოამზადოთ ეს ინფორმაცია წინასწარ
+        </p>
+
+        <div class="container">
+            <div class="offer">
+                <img src="assets/unoffer.png" alt="unoffer">
+                <p class="text">შეუზღუდავი შეთავაზებები</p>
+            </div>
+            <div class="offer">
+                <img src="assets/suppor.png" alt="support">
+                <p class="text">24X7 მხარდაჭერა</p>
+            </div>
+            <div class="offer">
+                <img src="assets/secure.png" alt="secure100">
+                <p class="text">100% უსაფრთხო</p>
+            </div>
+            <div class="offer">
+                <img src="assets/truspay.png" alt="truspay">
+                <p class="text">100% უსაფრთხო გადახდა</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="chat-wrapper">
+        <button class="chat-toggle" *ngIf="!isOpen" (click)="toggleChat()">💬</button>
+
+        <div class="chat-box" *ngIf="isOpen">
+            <div class="chat-header">
+                <div class="title">🚆 Railway AI</div>
+                <button class="close-btn" (click)="toggleChat()">✕</button>
+            </div>
+
+            <div class="chat-body">
+                <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender">
+                    {{ msg.sender === 'ai' ? 'AI' : 'თქვენ' }}:
+                    {{ msg.text }}
+                </div>
+
+                <div *ngIf="isTyping" class="typing">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" [(ngModel)]="message" (keyup.enter)="sendMessage()" placeholder="ჩაწერეთ კითხვა..." />
+                <button type="button" class="send-btn" (click)="sendMessage()">გაგზავნა</button>
+            </div>
+        </div>
+    </div>
+</section>

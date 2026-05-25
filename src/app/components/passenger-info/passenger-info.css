@@ -1,0 +1,224 @@
+.wagon-popup {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(1px);
+}
+
+.popup-content {
+  position: relative;
+  width: 60%;
+  max-width: 1200px;
+  background-color: white;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  transform: scale(0.9);
+  animation: pop 0.3s ease forwards;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.train-img {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wagon img {
+  width: 100%;
+  display: block;
+}
+
+.wagon {
+  position: relative;
+  width: 250px;
+  cursor: pointer;
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0;
+  transition: 0.3s;
+  border-radius: 6px;
+}
+
+.wagon:hover .label {
+  opacity: 1;
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.seat-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+  text-align: center;
+}
+
+.coach {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(2, 50px);
+  gap: 8px;
+}
+
+.seats button {
+  background-color: #badb6e;
+  border: none;
+  font-weight: 600;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.seats button:hover {
+  background: #72a212;
+}
+
+.toilet {
+  background: #ddd;
+  padding: 6px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.seat-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.seat-popup .seat-container {
+  position: relative;
+  z-index: 2;
+}
+
+.seats button.selected {
+  background-color: red;
+  color: white;
+}
+
+.seats button.occupied {
+  background-color: red;
+  color: white;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@media (max-width: 992px) {
+  .popup-content {
+    width: 90%;
+  }
+
+  .wagon {
+    width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .popup-content {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .coach {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .seat-container {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .wagon {
+    width: 180px;
+  }
+
+  .close {
+    font-size: 22px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .popup-content {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .wagon {
+    width: 140px;
+  }
+
+  .label {
+    font-size: 10px;
+  }
+
+  .seat-container {
+    padding: 15px;
+  }
+
+  .seats {
+    grid-template-columns: repeat(2, 40px);
+    gap: 6px;
+  }
+
+  .seats button {
+    font-size: 12px;
+    padding: 3px;
+  }
+}

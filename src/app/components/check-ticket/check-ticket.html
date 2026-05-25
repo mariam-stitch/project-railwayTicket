@@ -1,0 +1,13 @@
+<section>
+    <form [formGroup]="checkForm" (ngSubmit)="checkTicket()">
+        <label>ბილეთის ნომერი:</label>
+        <input type="text" formControlName="ticketId">
+        <button type="submit">შემოწმება</button>
+    </form>
+
+    @if (errorMessage) {
+    <p class="error">
+        {{ errorMessage }}
+    </p>
+    }
+</section>

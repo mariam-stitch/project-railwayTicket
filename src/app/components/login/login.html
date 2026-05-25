@@ -1,0 +1,52 @@
+<section class="auth-card">
+    <div class="container">
+        <h3>ავტორიზაცია</h3>
+        <form [formGroup]="loginFormInfo" (ngSubmit)="login()">
+            <div class="field">
+                <label for="">Email</label>
+                <input type="email" placeholder="example@gmail.com" formControlName="email">
+            </div>
+            <div class="field">
+                <label for="">Password</label>
+                <input type="password" placeholder="******" formControlName="password">
+
+                @if (loginError) {
+                <small class="error-text">
+                    {{ loginError }}
+                </small>
+                }
+
+                <a class="forgot-password" (click)="openModal()">Forgot Password?</a>
+            </div>
+            <div class="login-button">
+                <button type="submit">Login</button>
+            </div>
+
+            <div class="footer-link">
+                Don't have an account? <a routerLink="/register">Sign Up</a>
+            </div>
+        </form>
+    </div>
+
+    @if(showModal){
+    <div class="modal-overlay">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+            <h2>Password Recovery</h2>
+            <p>Enter your email address</p>
+
+            <input type="email" placeholder="example@gmail.com" [(ngModel)]="recoveryEmail">
+
+            @if (recoveryError) {
+            <small class="error-text">
+                {{ recoveryError }}
+            </small>
+            }
+
+            <div class="modal-buttons">
+                <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+                <button class="send-btn" (click)="recoverPassword()">Send</button>
+            </div>
+        </div>
+    </div>
+    }
+</section>

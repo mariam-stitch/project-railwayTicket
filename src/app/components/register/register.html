@@ -1,0 +1,136 @@
+<section>
+    <section class="register-card">
+        <div class="container">
+            <h3>Create Account</h3>
+
+            <form [formGroup]="RegisterFormInfo" (ngSubmit)="register()">
+
+                <div class="row">
+                    <div class="field">
+                        <label for="">First Name</label>
+                        <input type="text" formControlName="firstName" [class.error]="RegisterFormInfo.get('firstName')?.invalid &&
+                            (RegisterFormInfo.get('firstName')?.touched || submitted)">
+
+                        @if (RegisterFormInfo.get('firstName')?.invalid &&
+                        (RegisterFormInfo.get('firstName')?.touched || submitted)) {
+                        <small class="field-error">სავალდებულოა</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label for="">last Name</label>
+                        <input type="text" formControlName="lastName" [class.error]="RegisterFormInfo.get('lastName')?.invalid &&
+    (RegisterFormInfo.get('lastName')?.touched || submitted)">
+
+                        @if (RegisterFormInfo.get('lastName')?.invalid &&
+                        (RegisterFormInfo.get('lastName')?.touched || submitted)) {
+                        <small class="field-error">სავალდებულოა</small>
+                        }
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="">Email</label>
+                    <input type="email" formControlName="email" [class.error]="RegisterFormInfo.get('email')?.invalid &&
+    (RegisterFormInfo.get('email')?.touched || submitted)">
+
+                    @if (RegisterFormInfo.get('email')?.invalid &&
+                    (RegisterFormInfo.get('email')?.touched || submitted)) {
+
+                    <small class="field-error">
+
+                        @if (RegisterFormInfo.get('email')?.errors?.['required']) {
+                        სავალდებულოა
+                        }
+
+                        @if (RegisterFormInfo.get('email')?.errors?.['email']) {
+                        ელფოსტა არასწორია
+                        }
+
+                    </small>
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="">Password</label>
+                    <input type="password" formControlName="password" [class.error]="RegisterFormInfo.get('password')?.invalid &&
+    (RegisterFormInfo.get('password')?.touched || submitted)">
+
+                    @if (RegisterFormInfo.get('password')?.invalid &&
+                    (RegisterFormInfo.get('password')?.touched || submitted)) {
+                    <small class="field-error">მინიმუმ 6 სიმბოლო</small>
+                    }
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="">Age</label>
+                        <input type="number" formControlName="age" [class.error]="RegisterFormInfo.get('age')?.invalid &&
+    (RegisterFormInfo.get('age')?.touched || submitted)">
+
+                        @if (RegisterFormInfo.get('age')?.invalid &&
+                        (RegisterFormInfo.get('age')?.touched || submitted)) {
+                        <small class="field-error">სავალდებულოა</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label for="">Gender</label>
+                        <select formControlName="gender" [class.error]="RegisterFormInfo.get('gender')?.invalid &&
+    (RegisterFormInfo.get('gender')?.touched || submitted)">
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Address</label>
+                    <input type="text" formControlName="address" [class.error]="RegisterFormInfo.get('address')?.invalid &&
+    (RegisterFormInfo.get('address')?.touched || submitted)">
+
+                    @if (RegisterFormInfo.get('address')?.invalid &&
+                    (RegisterFormInfo.get('address')?.touched || submitted)) {
+                    <small class="field-error">სავალდებულოა</small>
+                    }
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="">Phone</label>
+                        <input type="text" formControlName="phone" [class.error]="RegisterFormInfo.get('phone')?.invalid &&
+    (RegisterFormInfo.get('phone')?.touched || submitted)">
+
+                        @if (RegisterFormInfo.get('phone')?.invalid &&
+                        (RegisterFormInfo.get('phone')?.touched || submitted)) {
+                        <small class="field-error">სავალდებულოა</small>
+                        }
+                    </div>
+                    <div class="field">
+                        <label for="">ZIP Code</label>
+                        <input type="text" formControlName="zipcode" [class.error]="RegisterFormInfo.get('zipcode')?.invalid &&
+    (RegisterFormInfo.get('zipcode')?.touched || submitted)">
+
+                        @if (RegisterFormInfo.get('zipcode')?.invalid &&
+                        (RegisterFormInfo.get('zipcode')?.touched || submitted)) {
+                        <small class="field-error">სავალდებულოა</small>
+                        }
+                    </div>
+                </div>
+
+                @if(errorMessage) {
+                    <div class="form-error">
+                        {{ errorMessage }}
+                    </div>
+                }
+                
+                <div class="register-button">
+                    <button type="submit">REGISTER</button>
+                </div>
+
+                <div class="footer-link">
+                    Already have an account? <a routerLink="/login">Login</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</section>

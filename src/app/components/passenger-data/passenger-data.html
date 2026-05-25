@@ -1,0 +1,133 @@
+<section class="main">
+  <h3>მგზავრების მონაცემები</h3>
+</section>
+
+<section class="booking-page">
+  <div class="left">
+    <div class="train-box">
+      <div>
+        <p class="train-number">#{{ train.number }}</p>
+        <p class="train-name">{{ train.name }} Express</p>
+      </div>
+
+      <div>
+        <h3>{{ train.departure }}</h3>
+        <small>{{ train.from }}</small>
+      </div>
+
+      <div>
+        <h3>{{ train.arrive }}</h3>
+        <small>{{ train.to }}</small>
+      </div>
+    </div>
+
+    <h5>საკონტაქტო ინფორმაცია</h5>
+    <form [formGroup]="formInfo">
+      <div class="form-row">
+        <input type="text" placeholder="იმეილი" formControlName="email" readonly>
+        <input type="text" placeholder="ტელეფონის ნომერი" formControlName="phoneNumber" maxlength="9" inputmode="numeric" readonly>
+      </div>
+    </form>
+
+    <h5>მგზავრების ინფორმაცია</h5>
+
+    @for (p of passengers; track $index) {
+    <div class="passenger-card">
+      <p>მგზავრი {{ $index + 1 }}</p>
+
+      <div class="form-row">
+
+        <input type="text" [value]="'ადგილი: ' + (p.seat?.number || 0)" readonly class="book">
+
+        <div class="input-box">
+          <input type="text" placeholder="სახელი" [(ngModel)]="p.firstName" [class.error]="submitted && !p.firstName">
+        </div>
+
+        <div class="input-box">
+          <input type="text" placeholder="გვარი" [(ngModel)]="p.lastName" [class.error]="submitted && !p.lastName">
+        </div>
+
+        <div class="input-box">
+          <input type="text" placeholder="პირადი ნომერი" [(ngModel)]="p.personalId" maxlength="11" inputmode="numeric"
+            [class.error]="submitted && (!p.personalId || p.personalId.length !== 11)">
+        </div>
+
+        <button type="button" class="book-btn" (click)="p.seat ? removeSeat($index) : openPopup($index)">
+          {{ p.seat ? 'წაშლა' : 'ადგილის არჩევა' }}
+        </button>
+
+      </div>
+    </div>
+    }
+
+    <div class="boxs">
+      <div class="box">
+        <img src="assets/bag1.svg" alt="bag" width="15%">
+        <div>
+          <p>Personal Item</p>
+          <small>Puse, small backpack, briefcase</small>
+        </div>
+      </div>
+      <div class="box">
+        <img src="assets/bag2.svg" alt="bag" width="15%">
+        <div>
+          <p>Carry-on bag</p>
+          <small>Fits overhead bin or under the seat</small>
+        </div>
+      </div>
+      <div class="box">
+        <img src="assets/bag3.svg" alt="bag" width="12%">
+        <div>
+          <p>Checked Bags</p>
+          <small>Larges Bag Purse, small backpack</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <h3 style="text-align: center; color: rgb(57, 57, 227);">ინვოისი</h3>
+
+    @for (p of passengers; track $index) {
+    <div class="invoice-row">
+      <div>
+        <span>{{ p.seat?.wagonName || '---' }}</span> -
+        <span>ადგილი: {{ p.seat?.number || '---' }}</span>
+
+      </div>
+      <span>{{ p.seat?.price || 0 }} ₾</span>
+    </div>
+    }
+
+    <div class="total">
+      <span>სულ:</span>
+      <span>{{ getTotal() }} ₾</span>
+    </div>
+
+    @if (errorMessage) {
+    <div class="error">
+      ⚠️ {{ errorMessage }}
+    </div>
+    }
+
+    <label class="checkbox">
+      <input type="checkbox" checked>წესებს და პირობებს ვეთანხმები</label>
+
+    <button type="submit" class="pay-btn" (click)="register()">ბილეთის რეგისტრაცია</button>
+  </div>
+</section>
+
+
+<app-passenger-info 
+
+  [isWagonOpen]="isWagonOpen" 
+  [isSeatOpen]="isSeatOpen" 
+  [selectedVagon]="selectedVagon"
+  [isSelectedSeat]="isSelectedSeat" 
+  [isSeatTaken]="isSeatTaken" 
+  (close)="closePopup()" 
+  (back)="backWagons()"
+  (wagonSelect)="selectWagon($event)" 
+  (seatSelect)="selectSeat($event)">
+
+</app-passenger-info>

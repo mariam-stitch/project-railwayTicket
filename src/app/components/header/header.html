@@ -1,0 +1,16 @@
+<nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">STEP RAILWAY</a>
+    <div>
+        @if(!user){
+        <a routerLink="/login" routerLinkActive="active" class="login">ავტორიზაცია</a>
+        }
+
+        @else {
+        <a routerLink="/profile" class="hello">Hello, {{ user.firstName }}</a>
+
+        <button class="logout-btn" (click)="logout()">გამოსვლა</button>
+        }
+
+        <a routerLink="/check" routerLinkActive="active" class="check">ბილეთის შემოწმება/დაბრუნება</a>
+    </div>
+</nav>

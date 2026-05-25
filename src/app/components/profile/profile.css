@@ -1,0 +1,442 @@
+section {
+  margin-top: 90px;
+  box-sizing: border-box;
+}
+
+.profile-page {
+  min-height: 100vh;
+  background: #f4f7ff;
+  padding: 80px;
+  font-family: sans-serif;
+}
+
+.profile-layout {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.sidebar-card {
+  width: 260px;
+  background: linear-gradient(to right, #abd0eb, #ffffff);
+  border-radius: 28px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 30px rgba(48, 67, 199, 0.2);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu button {
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgb(24, 61, 146);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.menu button:hover {
+  background: rgba(255,255,255,0.2);
+  color: black;
+}
+
+.menu button.active {
+  background: white;
+  color: #3043c7;
+}
+
+.logout-btn {
+  background: rgba(255, 0, 0, 0.669) !important;
+}
+
+.content-card {
+  flex: 1;
+  background: white;
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+h2 {
+  margin-bottom: 25px;
+  color: #1f2340;
+}
+
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f1f5ff;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.field {
+  flex: 1;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.field label {
+  margin-bottom: 8px;
+  color: #3043c7;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #dbe2ff;
+  background: #f8faff;
+  outline: none;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #4254d0;
+  background: white;
+}
+
+.profile-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.save-btn,
+.delete-btn {
+  border: none;
+  padding: 14px 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.save-btn {
+  background: linear-gradient(to right, #4254d0, #3043c7);
+  color: white;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.save-btn:hover,
+.delete-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ticket-card {
+  background: #f8faff;
+  padding: 20px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-card h4 {
+  margin-bottom: 6px;
+}
+
+.ticket-card p {
+  color: #6b7280;
+}
+
+.ticket-card button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #3043c7;
+  color: white;
+  cursor: pointer;
+}
+
+.success-text {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.error-text {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 500;
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.toast.success {
+  background: #22c55e;
+}
+
+.toast.error {
+  background: #ef4444;
+}
+
+.field-error {
+  display: block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.08);
+  border: 1px solid rgba(231, 76, 60, 0.25);
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.tickets-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ticket-item {
+  background: #f8faff;
+  border: 1px solid #dbe2ff;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.ticket-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(48, 67, 199, 0.08);
+}
+
+.ticket-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-route {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2340;
+}
+
+.ticket-date {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.ticket-id {
+  font-size: 13px;
+  color: #3043c7;
+}
+
+.ticket-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ticket-status {
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.view-btn {
+  border: none;
+  background: linear-gradient(to right, #4254d0, #3043c7);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.view-btn:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1000px) {
+    .profile-page {
+      padding: 40px 24px;
+    }
+
+    .profile-layout {
+      flex-direction: column;
+    }
+
+    .sidebar-card {
+      width: 100%;
+      min-width: 100%;
+    }
+
+    .content-card {
+      width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    section {
+      margin-top: 270px;
+    }
+
+    .profile-page {
+      padding: 16px;
+    }
+
+    .content-card {
+      padding: 22px;
+      border-radius: 20px;
+    }
+
+    .sidebar-card {
+      padding: 22px 16px;
+      border-radius: 20px;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-buttons {
+      flex-direction: column;
+    }
+
+    .save-btn,
+    .delete-btn {
+      width: 100%;
+    }
+
+    .ticket-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .ticket-card button {
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-page {
+      padding: 12px;
+    }
+
+    .content-card,
+    .sidebar-card {
+      padding: 18px 14px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+    }
+
+    .user-box h3 {
+      font-size: 18px;
+    }
+
+    .menu button {
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .save-btn,
+    .delete-btn {
+      padding: 12px;
+      font-size: 14px;
+    }
+}

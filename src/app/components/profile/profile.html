@@ -1,0 +1,199 @@
+<section>
+    <section class="profile-page">
+        <div class="profile-layout">
+            <div class="sidebar-card">
+                <div class="menu">
+                    <button [class.active]="selectedSection() === 'profile'" (click)="selectedSection.set('profile')">
+                        პირადი ინფორმაცია
+                    </button>
+
+                    <button [class.active]="selectedSection() === 'password'" (click)="selectedSection.set('password')">
+                        პაროლის შეცვლა
+                    </button>
+
+                    <button [class.active]="selectedSection() === 'tickets'" (click)="selectedSection.set('tickets')">
+                        ჩემი ბილეთები
+                    </button>
+
+                    <button class="logout-btn" (click)="logout()">
+                        გასვლა
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                @if (selectedSection() === 'profile') {
+                <h2>პირადი ინფორმაცია</h2>
+
+                <form [formGroup]="profileForm" (ngSubmit)="updateInfo()">
+                    <div class="avatar-section">
+                        <div class="avatar">
+                            <img [src]="profileForm.get('avatar')?.value || 'https://api.dicebear.com/7.x/pixel-art/svg?seed=mariami'"
+                                alt="avatar">
+                        </div>
+
+                        <div class="field">
+                            <label>Avatar URL</label>
+                            <input type="text" formControlName="avatar" placeholder="Paste image link...">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>სახელი</label>
+                            <input type="text" formControlName="firstName">
+                        </div>
+
+                        <div class="field">
+                            <label>გვარი</label>
+                            <input type="text" formControlName="lastName">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>ასაკი</label>
+                            <input type="number" formControlName="age">
+                        </div>
+
+                        <div class="field">
+                            <label>სქესი</label>
+                            <select formControlName="gender">
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>ელფოსტა</label>
+                        <input type="email" formControlName="email">
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>ტელეფონი</label>
+                            <input type="text" formControlName="phone">
+                        </div>
+
+                        <div class="field">
+                            <label>Zipcode</label>
+                            <input type="text" formControlName="zipcode">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>მისამართი</label>
+                        <textarea rows="3" formControlName="address"></textarea>
+                    </div>
+
+                    @if (profileMessage()) {
+                    <small class="success-text">
+                        {{ profileMessage() }}
+                    </small>
+                    }
+
+                    @if (profileError()) {
+                    <small class="error-text">
+                        {{ profileError() }}
+                    </small>
+                    }
+
+                    <div class="profile-buttons">
+                        <button class="save-btn" type="submit">
+                            პროფილის შენახვა
+                        </button>
+
+                        <button class="delete-btn" type="button" (click)="deleteUser()">
+                            ანგარიშის წაშლა
+                        </button>
+
+                    </div>
+                </form>
+                }
+
+                @if (selectedSection() === 'password') {
+                <h2>პაროლის შეცვლა</h2>
+
+                <form [formGroup]="passwordForm" (ngSubmit)="updatePassword()">
+
+                    <div class="field">
+                        <label>ძველი პაროლი</label>
+                        <input type="password" formControlName="oldPassword">
+                    </div>
+
+                    <div class="field">
+                        <label>ახალი პაროლი</label>
+
+                        <input type="password" formControlName="newPassword" [class.error]="passwordForm.get('newPassword')?.invalid &&
+        (passwordForm.get('newPassword')?.touched)">
+
+                        @if (passwordForm.get('newPassword')?.invalid &&
+                        (passwordForm.get('newPassword')?.touched)) {
+
+                        <small class="field-error">
+                            @if (passwordForm.get('newPassword')?.errors?.['minlength']) {
+                            მინიმუმ 6 სიმბოლო
+                            }
+                        </small>
+                        }
+                    </div>
+
+                    @if (passwordMessage()) {
+                    <small class="success-text">
+                        {{ passwordMessage() }}
+                    </small>
+                    }
+
+                    @if (passwordError()) {
+                    <small class="error-text">
+                        {{ passwordError() }}
+                    </small>
+                    }
+
+                    <button class="save-btn" type="submit">
+                        პაროლის განახლება
+                    </button>
+
+                </form>
+                }
+
+                @if (selectedSection() === 'tickets') {
+                <h2>ჩემი ბილეთები</h2>
+
+                <div class="tickets-wrapper">
+
+                    <div class="ticket-item" *ngFor="let ticket of tickets">
+
+                        <div class="ticket-left">
+
+                            <div class="ticket-route">
+                                {{ ticket.train?.from }} - {{ ticket.train?.departure }}
+                                →
+                                {{ ticket.train?.to }} - {{ ticket.train?.arrive }}
+                            </div>
+
+                            <div class="ticket-date">
+                                {{ ticket.date | date:'EEEE, d MMMM' }}
+                            </div>
+
+                            <div class="ticket-id">
+                                ბილეთის ID:
+                                {{ ticket.id }}
+                            </div>
+
+                        </div>
+
+                        <div class="ticket-right">
+                            <span class="ticket-status">დადასტურებულია</span>
+
+                            <button class="view-btn" (click)="openTicket(ticket)">დეტალურად</button>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+</section>

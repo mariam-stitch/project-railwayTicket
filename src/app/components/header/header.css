@@ -1,0 +1,141 @@
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 110px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 200px;
+  }
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 80px;
+    background: linear-gradient(to right, #abd0eb, #ffffff);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+a {
+    text-decoration: none;
+    color: #111827;
+    font-size: 20px;
+    margin-left: 16px;
+    font-weight: 500;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+a:hover {
+    color: #3b82f6;
+}
+
+.login {
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white !important;
+    box-shadow: 0 6px 15px rgba(59,130,246,0.25);
+    transition: 0.2s;
+}
+
+.login:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.check {
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: white;
+    color: #3b82f6;
+    border: 1px solid #3b82f6;
+    transition: 0.2s;
+}
+
+.check:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.logout-btn {
+    font-size: 16px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 6px 15px rgba(239,68,68,0.25);
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.hello {
+    font-size: 18px;
+    margin-right: 12px;
+    font-weight: 600;
+    color: #111827;
+    transition: 0.2s;
+}
+
+.hello:hover {
+    color: #3b82f6;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    a {
+        font-size: 18px;
+        margin-left: 0;
+    }
+
+    .login,
+    .check,
+    .logout-btn {
+        display: block;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hello {
+        display: block;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #d1d5db;
+    }
+}

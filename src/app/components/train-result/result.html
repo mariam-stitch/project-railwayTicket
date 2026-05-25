@@ -1,0 +1,44 @@
+<section class="main">
+  <h5>აირჩიეთ თქვენთვის სასურველი მატარებელი</h5>
+</section>
+
+<section class="results-section">
+  <h2>მატარებლების ჩამონათვალი</h2>
+
+  <div class="header">
+    <div>მატარებლის სახელი</div>
+    <div>გამგზავრება</div>
+    <div>ჩასვლა</div>
+    <div></div>
+  </div>
+
+  @for(train of trains; track train.id) {
+  <div class="train-card">
+    <div>
+      <p>#{{ train.number }}</p>
+      <small>{{ train.name }}</small>
+    </div>
+    <div>
+      <p>{{ train.departure }}</p>
+      <small>{{ train.from }}</small>
+    </div>
+    <div>
+      <p>{{ train.arrive }}</p>
+      <small>{{ train.to }}</small>
+    </div>
+    <div>
+      <button (click)="book(train)">დაჯავშნა</button>
+    </div>
+  </div>
+  }
+
+  @if(errorMessage) {
+  <div class="error">
+    ⚠️ {{ errorMessage }}
+  </div>
+  }
+
+  @if(noResults) {
+  <p class="error">რეისი არ მოიძებნა</p>
+  }
+</section>

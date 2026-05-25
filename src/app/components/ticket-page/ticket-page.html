@@ -1,0 +1,126 @@
+<div class="ticket-print-area">
+  <section class="container">
+    <div class="breadcrumb-container">
+      <ul class="breadcrumbs">
+        <li>Order</li>
+        <li>Summary</li>
+        <li>Payment</li>
+        <li class="active">Done</li>
+      </ul>
+    </div>
+
+    <div class="success-status">
+      <div>
+        <div class="check-icon">✓</div>
+        <h1>Payment Successful</h1>
+      </div>
+    </div>
+
+    <div class="ticket-actions">
+      <button (click)="printTicket()" class="print-btn">
+        🖨️ ამობეჭდვა
+      </button>
+    </div>
+
+    <div class="checkTiketCont">
+
+      <div class="header">
+        <p><b>Step Railway</b></p>
+        <img src="assets/step.jpg" alt="Logo" width="5%">
+      </div>
+
+      <div class="ticket-meta">
+        <p>ბილეთის ნომერი:
+          <span>{{ ticketId || '---' }}</span>
+        </p>
+      </div>
+
+      <div class="travel-details">
+        <div>
+          გამგზავრება:
+          <strong>{{ train?.from || '---' }} - {{ train?.departure || '---' }}</strong>
+        </div>
+
+        <div class="arrival">
+          ჩასვლა:
+          <strong>{{ train?.to || '---' }} - {{ train?.arrive || '---' }}</strong>
+        </div>
+
+        <div>
+          გასვლის თარიღი:
+          <strong>{{ date | date:'EEEE, d MMMM' }}</strong>
+        </div>
+      </div>
+
+      <div class="contact-section">
+        <h3>საკონტაქტო ინფორმაცია:</h3>
+
+        <div class="contact-details">
+          <div class="contact-box">
+            იმეილი: {{ contact?.email || '---' }}
+          </div>
+
+          <div class="contact-box">
+            ტელ: {{ contact?.phoneNumber || '---' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="passengers-wrapper">
+
+        <p class="passengersList">მგზავრები:</p>
+
+        <div class="passengers-header">
+          <div>სახელი</div>
+          <div>გვარი</div>
+          <div>პირადი ნომერი</div>
+          <div>ადგილი</div>
+          <div>ვაგონი</div>
+        </div>
+
+        <div class="passenger-row" *ngFor="let p of passengers">
+          <div>{{ p?.firstName || '---' }}</div>
+          <div>{{ p?.lastName || '---' }}</div>
+          <div>{{ p?.personalId || '---' }}</div>
+          <div>{{ p?.seat?.number || '---' }}</div>
+          <div>{{ p?.seat?.wagonName || '---' }}</div>
+        </div>
+
+      </div>
+
+      <div class="payment-info">
+        <div class="card-details">
+          <h2 class="peimentTitle">Payment info:</h2>
+
+          <p>{{ payment?.cardHolder || '---' }}</p>
+
+          <p class="cteditCard">
+            Credit Card -
+            <span>
+              **** **** **** {{ payment?.cardNumber?.slice(-4) || '----' }}
+            </span>
+          </p>
+        </div>
+
+        <div class="total-sum">
+          სულ გადახდილი:
+          <strong>{{ total || 0 }} ₾</strong>
+        </div>
+      </div>
+
+      <div class="finalText">
+        <p class="text1">
+          ინვოისი იქმნება კომპიუტერის მიერ და ვალიდურია ბეჭედის და ხელმოწერის გარეშე
+        </p>
+
+        <p class="text2">
+          გადმოწერეთ ბილეთი ან შეინახეთ ბილეთის ნომერი ადგილზე წარსადგენად.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <button class="delete-btn" (click)="cancelTicket()">ბილეთის გაუქმება</button>
+  </div>
+</div>
